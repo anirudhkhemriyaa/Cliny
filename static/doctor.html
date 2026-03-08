@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cliny — Doctor Queue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/index.css">
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo">C</div>
+        <div>
+          <h1>Cliny</h1>
+          <p>Doctor dashboard</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a class="nav-link" href="/">Patient view</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Now serving</h2>
+          <button id="call-next" class="btn btn-primary">Call next</button>
+        </div>
+        <div class="now-serving">
+          <div class="token-pill">
+            <div class="token-label">Token</div>
+            <div id="doc-current-token" class="token-value">—</div>
+          </div>
+          <div class="meta">
+            <div class="meta-row">
+              <span class="meta-k">Name</span>
+              <span id="doc-current-name" class="meta-v">—</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">Department</span>
+              <span id="doc-current-dept" class="meta-v">—</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">In service for</span>
+              <span id="doc-current-wait" class="meta-v">—</span>
+            </div>
+          </div>
+        </div>
+        <p id="doc-action-msg" class="hint"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Queue stats</h2>
+          <div class="inline-controls">
+            <label class="field">
+              <span class="field-label">Avg mins / patient</span>
+              <input id="avg-mins" class="input input-sm" type="number" min="1" max="60" step="1" value="5">
+            </label>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-k">Waiting</div>
+            <div id="stat-waiting" class="stat-v">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">Longest wait</div>
+            <div id="stat-longest" class="stat-v">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">Avg wait</div>
+            <div id="stat-avg" class="stat-v">—</div>
+          </div>
+        </div>
+        <p class="hint">Estimates use your “Avg mins / patient” and the live waiting list order.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">Waiting list</h2>
+        <p class="subtle" id="doc-last-updated">—</p>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Token</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Waited</th>
+              <th>Est. remaining</th>
+            </tr>
+          </thead>
+          <tbody id="doc-queue-body">
+            <tr>
+              <td colspan="6" class="td-empty">No patients in queue</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Cliny © 2026</p>
+  </footer>
+
+  <script src="/static/doctor.js"></script>
+</body>
+</html>

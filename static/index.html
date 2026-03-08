@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cliny - Clinic Queue System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/index.css">
+</head>
+
+<body>
+
+<header class="app-header">
+<div class="header-inner">
+<div class="brand">
+  <div class="logo">C</div>
+  <div>
+    <h1>Cliny</h1>
+    <p>Smart clinic queue management</p>
+  </div>
+</div>
+<nav class="nav">
+  <a class="nav-link" href="/doctor/">Doctor view</a>
+</nav>
+</div>
+</header>
+
+<div class="container">
+
+<section class="booking">
+<h2>Book Your Token</h2>
+
+<form id="booking-form">
+
+<input id="patient-name" type="text" placeholder="Patient Name" required>
+
+<input id="phone-number" type="tel" placeholder="Phone Number" required>
+
+<select id="department">
+<option value="">Select Department</option>
+<option>General Physician</option>
+<option>Dentist</option>
+<option>Pediatrics</option>
+<option>Dermatology</option>
+</select>
+
+<button type="submit">Book Token</button>
+
+</form>
+
+<p class="form-error" id="form-error"></p>
+
+</section>
+
+
+<section class="token-display">
+
+<h2>Your Token</h2>
+
+<div class="token-card">
+<p class="token-number" id="my-token">—</p>
+<p id="my-token-meta">Book a token to see your position.</p>
+</div>
+
+</section>
+
+
+<section class="token-tracker">
+
+<h2>Track Your Token</h2>
+
+<form id="track-form">
+
+<input id="track-token" type="text" placeholder="Enter your token (example A12)" required>
+
+<button type="submit">Track</button>
+
+</form>
+
+<div id="track-result">
+<p>Enter a token to see queue position.</p>
+</div>
+
+</section>
+
+
+<section class="queue">
+
+<h2>Live Queue</h2>
+
+<div class="queue-board">
+
+<div class="current">
+<p>Now Serving</p>
+<h3 id="current-token">—</h3>
+</div>
+
+<div class="next">
+<p>Next</p>
+<h3 id="next-token">—</h3>
+</div>
+
+</div>
+
+<div class="queue-list">
+
+<h3>Waiting List</h3>
+
+<ul id="waiting-list">
+<li>No patients in queue</li>
+</ul>
+
+</div>
+
+</section>
+
+</div>
+
+<footer class="app-footer">
+<p>Cliny © 2026</p>
+</footer>
+
+<script src="static/app.js"></script>
+
+</body>
+</html>
